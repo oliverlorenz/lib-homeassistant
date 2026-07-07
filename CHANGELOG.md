@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/oliverlorenz/lib-homeassistant/compare/v1.0.0...v1.1.0) (2026-07-07)
+
+### Features
+
+* add scripts domain to list and run Home Assistant scripts ([#16](https://github.com/oliverlorenz/lib-homeassistant/issues/16)) ([27ad7af](https://github.com/oliverlorenz/lib-homeassistant/commit/27ad7af85a94aa4bdee7cf28894a53a354a5a6a9)), closes [#8](https://github.com/oliverlorenz/lib-homeassistant/issues/8)
+
 ## 1.0.0 (2026-07-07)
 
 ### Features
