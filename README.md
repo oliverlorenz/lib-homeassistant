@@ -17,6 +17,7 @@ npm install @oliverlorenz/lib-homeassistant
 ```typescript
 import {
   AutomationService,
+  ConfigService,
   EntityService,
   HistoryService,
   HomeAssistantClient,
@@ -59,6 +60,11 @@ await history.getLogbookOrFail(range, 'light.living_room');
 // Templates
 const templates = TemplateService.createInstance(client);
 await templates.renderTemplateOrFail('{{ states("sensor.living_room_temperature") }}');
+
+// Config & connection health-check
+const config = ConfigService.createInstance(client);
+await config.getConfigOrFail();
+const isReachable = await config.checkConnection();
 ```
 
 Every method exists in two variants: a base version that resolves to `undefined` on failure, and an `OrFail`
