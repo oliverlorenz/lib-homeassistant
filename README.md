@@ -16,6 +16,7 @@ npm install @oliverlorenz/lib-homeassistant
 
 ```typescript
 import {
+  AutomationService,
   EntityService,
   HomeAssistantClient,
   ScriptService,
@@ -40,6 +41,12 @@ await services.callServiceOrFail('light', 'turn_on', { entity_id: 'light.living_
 const scripts = ScriptService.createInstance(entities, services);
 const availableScripts = await scripts.listScriptsOrFail();
 await scripts.runScriptOrFail('script.good_morning');
+
+// Automations
+const automations = AutomationService.createInstance(entities, services);
+const allAutomations = await automations.listAutomationsOrFail();
+await automations.triggerAutomationOrFail('automation.morning_routine');
+await automations.setAutomationEnabledOrFail('automation.morning_routine', false);
 ```
 
 Every method exists in two variants: a base version that resolves to `undefined` on failure, and an `OrFail`
