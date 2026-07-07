@@ -12,17 +12,36 @@ export class HomeAssistantClient {
   ) {}
 
   public get<T>(path: string): Promise<T | undefined> {
-    return this.request<T>(path, { method: 'GET' });
+    return this.requestJson<T>(path, { method: 'GET' });
   }
 
   public post<T>(path: string, body?: unknown): Promise<T | undefined> {
-    return this.request<T>(path, {
+    return this.requestJson<T>(path, {
       method: 'POST',
       body: body !== undefined ? JSON.stringify(body) : undefined,
     });
   }
 
-  private async request<T>(path: string, init: RequestInit): Promise<T | undefined> {
+  public postText(path: string, body?: unknown): Promise<string | undefined> {
+    return this.requestText(path, {
+      method: 'POST',
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+  }
+
+  private async requestJson<T>(path: string, init: RequestInit): Promise<T | undefined> {
+    const response = await this.fetchResponse(path, init);
+    if (!response) return undefined;
+    return (await response.json()) as T;
+  }
+
+  private async requestText(path: string, init: RequestInit): Promise<string | undefined> {
+    const response = await this.fetchResponse(path, init);
+    if (!response) return undefined;
+    return response.text();
+  }
+
+  private async fetchResponse(path: string, init: RequestInit): Promise<Response | undefined> {
     const url = `${this.baseUrl.replace(/\/$/, '')}${path}`;
     const response = await this.fetchFn(url, {
       ...init,
@@ -31,7 +50,6 @@ export class HomeAssistantClient {
         'Content-Type': 'application/json',
       },
     });
-    if (!response.ok) return undefined;
-    return (await response.json()) as T;
+    return response.ok ? response : undefined;
   }
 }
