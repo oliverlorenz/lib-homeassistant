@@ -22,6 +22,7 @@ import {
   HistoryService,
   HomeAssistantClient,
   ScriptService,
+  HomeAssistantWebSocketClient,
   ServiceCallService,
   TemplateService,
 } from '@oliverlorenz/lib-homeassistant';
@@ -65,7 +66,29 @@ await templates.renderTemplateOrFail('{{ states("sensor.living_room_temperature"
 const config = ConfigService.createInstance(client);
 await config.getConfigOrFail();
 const isReachable = await config.checkConnection();
+
+// Real-time updates over WebSocket, instead of polling the REST API
+const ws = HomeAssistantWebSocketClient.createInstance({
+  baseUrl: 'https://homeassistant.local:8123',
+  token: '<long-lived-access-token>',
+});
+const subscriptionId = await ws.subscribeToStateChanges((entity) => {
+  console.log(entity.entityId, entity.state);
+});
+await ws.unsubscribe(subscriptionId);
+ws.disconnect();
 ```
 
 Every method exists in two variants: a base version that resolves to `undefined` on failure, and an `OrFail`
 version that throws a descriptive `Error` instead.
+
+## REST vs WebSocket
+
+The REST services (`EntityService`, `ServiceCallService`, ...) are request/response: fetch a state or call a
+service and get an answer back. `HomeAssistantWebSocketClient` is for the opposite case — being notified the
+moment any entity's state changes, without polling `getStates()` on an interval. It handles the
+`auth_required` → `auth` → `auth_ok` handshake, and automatically reconnects with exponential backoff
+(re-subscribing active subscriptions) if the connection drops. Note that a subscription id is only valid for
+the connection it was issued on — after an automatic reconnect, previously active subscriptions keep
+receiving events under the hood, but a new internal id is used, so store the id you get back from
+`subscribeToStateChanges` for the lifetime of that call rather than assuming it's stable forever.
