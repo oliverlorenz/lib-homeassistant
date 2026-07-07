@@ -1,3 +1,9 @@
+## [1.5.0](https://github.com/oliverlorenz/lib-homeassistant/compare/v1.4.0...v1.5.0) (2026-07-07)
+
+### Features
+
+* add config domain for instance info and connection health-check ([#20](https://github.com/oliverlorenz/lib-homeassistant/issues/20)) ([4227dab](https://github.com/oliverlorenz/lib-homeassistant/commit/4227dabfd0fb8497b3eb82d0f5c66584c2f5d435)), closes [#12](https://github.com/oliverlorenz/lib-homeassistant/issues/12)
+
 ## [1.4.0](https://github.com/oliverlorenz/lib-homeassistant/compare/v1.3.0...v1.4.0) (2026-07-07)
 
 ### Features
