@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/oliverlorenz/lib-homeassistant/compare/v1.1.0...v1.2.0) (2026-07-07)
+
+### Features
+
+* add automations domain to list, trigger and toggle automations ([#17](https://github.com/oliverlorenz/lib-homeassistant/issues/17)) ([a9891d1](https://github.com/oliverlorenz/lib-homeassistant/commit/a9891d126386cb53c2c50d9186f32a3784ba4aa1)), closes [#9](https://github.com/oliverlorenz/lib-homeassistant/issues/9)
+
 ## [1.1.0](https://github.com/oliverlorenz/lib-homeassistant/compare/v1.0.0...v1.1.0) (2026-07-07)
 
 ### Features
