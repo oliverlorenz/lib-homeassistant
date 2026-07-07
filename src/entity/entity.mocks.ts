@@ -21,3 +21,19 @@ export const mockEntityState: EntityState = {
   lastUpdated: '2026-07-07T10:00:00+00:00',
   context: { id: 'ctx1', parentId: null, userId: null },
 };
+
+export const mockRawEntityStateWithoutContext: RawEntityState = {
+  entity_id: 'person.oliver',
+  state: 'home',
+  attributes: { friendly_name: 'Oliver' },
+  last_changed: '2026-07-07T10:00:00+00:00',
+  last_updated: '2026-07-07T10:00:00+00:00',
+};
+
+export const mockEntityStateWithoutContext: EntityState = {
+  entityId: 'person.oliver',
+  state: 'home',
+  attributes: { friendly_name: 'Oliver' },
+  lastChanged: '2026-07-07T10:00:00+00:00',
+  lastUpdated: '2026-07-07T10:00:00+00:00',
+};

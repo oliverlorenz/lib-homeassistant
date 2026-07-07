@@ -12,9 +12,12 @@ export type RawEntityState = {
   attributes: Record<string, unknown>;
   last_changed: string;
   last_updated: string;
-  context: RawEntityContext;
+  context?: RawEntityContext;
 };
 
-export type EntityState = CamelCasedPropertiesDeep<Omit<RawEntityState, 'attributes'>> & {
+export type EntityState = CamelCasedPropertiesDeep<
+  Omit<RawEntityState, 'attributes' | 'context'>
+> & {
   attributes: Record<string, unknown>;
+  context?: CamelCasedPropertiesDeep<RawEntityContext>;
 };
