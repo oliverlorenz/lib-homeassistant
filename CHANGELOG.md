@@ -1,0 +1,5 @@
+## 1.0.0 (2026-07-07)
+
+### Features
+
+* add HTTP client foundation, entities and generic service call ([#14](https://github.com/oliverlorenz/lib-homeassistant/issues/14)) ([98d8e6e](https://github.com/oliverlorenz/lib-homeassistant/commit/98d8e6e7e7a71886884231ad3b92299b4729c4cf)), closes [#7](https://github.com/oliverlorenz/lib-homeassistant/issues/7) [#8](https://github.com/oliverlorenz/lib-homeassistant/issues/8) [#9](https://github.com/oliverlorenz/lib-homeassistant/issues/9)
