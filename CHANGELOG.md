@@ -1,3 +1,9 @@
+## [1.6.0](https://github.com/oliverlorenz/lib-homeassistant/compare/v1.5.0...v1.6.0) (2026-07-07)
+
+### Features
+
+* add WebSocket client for real-time state updates ([#21](https://github.com/oliverlorenz/lib-homeassistant/issues/21)) ([68adcc2](https://github.com/oliverlorenz/lib-homeassistant/commit/68adcc2914439b73b01fcf45e755ff9e1798b542)), closes [#13](https://github.com/oliverlorenz/lib-homeassistant/issues/13)
+
 ## [1.5.0](https://github.com/oliverlorenz/lib-homeassistant/compare/v1.4.0...v1.5.0) (2026-07-07)
 
 ### Features
