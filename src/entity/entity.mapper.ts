@@ -8,11 +8,13 @@ export class EntityMapper {
       attributes: raw.attributes,
       lastChanged: raw.last_changed,
       lastUpdated: raw.last_updated,
-      context: {
-        id: raw.context.id,
-        parentId: raw.context.parent_id,
-        userId: raw.context.user_id,
-      },
+      ...(raw.context !== undefined && {
+        context: {
+          id: raw.context.id,
+          parentId: raw.context.parent_id,
+          userId: raw.context.user_id,
+        },
+      }),
     };
   }
 }
