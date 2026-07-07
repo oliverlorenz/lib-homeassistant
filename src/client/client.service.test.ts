@@ -87,4 +87,43 @@ describe('HomeAssistantClient', () => {
       expect(result).toBeUndefined();
     });
   });
+
+  describe('postText', () => {
+    it('sends a POST request and returns the response body as text', async () => {
+      const fetchFn = mockFetch({ ok: true, text: () => Promise.resolve('21.5') });
+      const client = new HomeAssistantClient('https://ha.example.com', 'token', fetchFn as never);
+
+      const result = await client.postText('/api/template', {
+        template: '{{ states("sensor.living_room_temperature") }}',
+      });
+
+      expect(result).toBe('21.5');
+      expect(fetchFn).toHaveBeenCalledWith('https://ha.example.com/api/template', {
+        method: 'POST',
+        body: JSON.stringify({ template: '{{ states("sensor.living_room_temperature") }}' }),
+        headers: {
+          Authorization: 'Bearer token',
+          'Content-Type': 'application/json',
+        },
+      });
+    });
+
+    it('sends no body when none is provided', async () => {
+      const fetchFn = mockFetch({ ok: true, text: () => Promise.resolve('') });
+      const client = new HomeAssistantClient('https://ha.example.com', 'token', fetchFn as never);
+
+      await client.postText('/api/template');
+
+      expect(fetchFn.mock.calls[0][1]).toMatchObject({ body: undefined });
+    });
+
+    it('returns undefined when the response is not ok', async () => {
+      const fetchFn = mockFetch({ ok: false });
+      const client = new HomeAssistantClient('https://ha.example.com', 'token', fetchFn as never);
+
+      const result = await client.postText('/api/template', { template: '{{ 1 + 1 }}' });
+
+      expect(result).toBeUndefined();
+    });
+  });
 });

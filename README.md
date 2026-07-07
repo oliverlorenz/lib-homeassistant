@@ -22,6 +22,7 @@ import {
   HomeAssistantClient,
   ScriptService,
   ServiceCallService,
+  TemplateService,
 } from '@oliverlorenz/lib-homeassistant';
 
 const client = HomeAssistantClient.createInstance({
@@ -54,6 +55,10 @@ const history = HistoryService.createInstance(client);
 const range = { start: new Date('2026-07-01'), end: new Date('2026-07-07') };
 await history.getHistoryOrFail('sensor.living_room_temperature', range);
 await history.getLogbookOrFail(range, 'light.living_room');
+
+// Templates
+const templates = TemplateService.createInstance(client);
+await templates.renderTemplateOrFail('{{ states("sensor.living_room_temperature") }}');
 ```
 
 Every method exists in two variants: a base version that resolves to `undefined` on failure, and an `OrFail`
