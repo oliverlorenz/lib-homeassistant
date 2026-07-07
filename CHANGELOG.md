@@ -1,3 +1,9 @@
+## [1.6.1](https://github.com/oliverlorenz/lib-homeassistant/compare/v1.6.0...v1.6.1) (2026-07-07)
+
+### Bug Fixes
+
+* make context optional in EntityMapper to support history API responses ([#23](https://github.com/oliverlorenz/lib-homeassistant/issues/23)) ([e8e9e85](https://github.com/oliverlorenz/lib-homeassistant/commit/e8e9e85669a0b6840ed64fb767450391cd0a91c3)), closes [#22](https://github.com/oliverlorenz/lib-homeassistant/issues/22)
+
 ## [1.6.0](https://github.com/oliverlorenz/lib-homeassistant/compare/v1.5.0...v1.6.0) (2026-07-07)
 
 ### Features
