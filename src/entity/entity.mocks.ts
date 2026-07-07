@@ -1,4 +1,8 @@
+import { mock } from 'jest-mock-extended';
+import type { EntityService } from './entity.service';
 import type { EntityState, RawEntityState } from './entity.types';
+
+export const mockEntityService = mock<EntityService>();
 
 export const mockRawEntityState: RawEntityState = {
   entity_id: 'light.living_room',
