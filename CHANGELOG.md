@@ -1,3 +1,9 @@
+## [1.4.0](https://github.com/oliverlorenz/lib-homeassistant/compare/v1.3.0...v1.4.0) (2026-07-07)
+
+### Features
+
+* add templates domain to render Jinja2 templates ([#19](https://github.com/oliverlorenz/lib-homeassistant/issues/19)) ([dc4015d](https://github.com/oliverlorenz/lib-homeassistant/commit/dc4015d621473d05add09a1a8f336a3d4d6e92af)), closes [#11](https://github.com/oliverlorenz/lib-homeassistant/issues/11)
+
 ## [1.3.0](https://github.com/oliverlorenz/lib-homeassistant/compare/v1.2.0...v1.3.0) (2026-07-07)
 
 ### Features
