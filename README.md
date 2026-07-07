@@ -18,6 +18,7 @@ npm install @oliverlorenz/lib-homeassistant
 import {
   AutomationService,
   EntityService,
+  HistoryService,
   HomeAssistantClient,
   ScriptService,
   ServiceCallService,
@@ -47,6 +48,12 @@ const automations = AutomationService.createInstance(entities, services);
 const allAutomations = await automations.listAutomationsOrFail();
 await automations.triggerAutomationOrFail('automation.morning_routine');
 await automations.setAutomationEnabledOrFail('automation.morning_routine', false);
+
+// History & logbook
+const history = HistoryService.createInstance(client);
+const range = { start: new Date('2026-07-01'), end: new Date('2026-07-07') };
+await history.getHistoryOrFail('sensor.living_room_temperature', range);
+await history.getLogbookOrFail(range, 'light.living_room');
 ```
 
 Every method exists in two variants: a base version that resolves to `undefined` on failure, and an `OrFail`

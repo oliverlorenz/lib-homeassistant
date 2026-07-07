@@ -1,5 +1,6 @@
 export * from './automation';
 export * from './client';
 export * from './entity';
+export * from './history';
 export * from './script';
 export * from './service-call';
