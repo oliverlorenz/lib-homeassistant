@@ -6,3 +6,4 @@ export * from './history';
 export * from './script';
 export * from './service-call';
 export * from './template';
+export * from './websocket';
