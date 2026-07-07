@@ -1,17 +1,36 @@
-# <REPO_NAME>
+# lib-homeassistant
 
-a description
+A TypeScript client for the [Home Assistant](https://www.home-assistant.io/) REST API. Authenticates with a
+Long-Lived Access Token and lets you read entity states and call any Home Assistant service (turn on a light, run a
+script, trigger an automation, ...).
 
 ## Installation
 
-To install <REPO_NAME>, use npm:
+To install lib-homeassistant, use npm:
 
 ```bash
-npm install @oliverlorenz/<REPO_NAME>
+npm install @oliverlorenz/lib-homeassistant
 ```
 
 ## Usage
 
 ```typescript
-import {} from '@oliverlorenz/<REPO_NAME>';
+import { EntityService, HomeAssistantClient, ServiceCallService } from '@oliverlorenz/lib-homeassistant';
+
+const client = HomeAssistantClient.createInstance({
+  baseUrl: 'https://homeassistant.local:8123',
+  token: '<long-lived-access-token>',
+});
+
+// Entities
+const entities = EntityService.createInstance(client);
+const allStates = await entities.getStatesOrFail();
+const livingRoomLight = await entities.getStateOrFail('light.living_room');
+
+// Generic service call — the building block for scripts, automations, and any other action
+const services = ServiceCallService.createInstance(client);
+await services.callServiceOrFail('light', 'turn_on', { entity_id: 'light.living_room' });
 ```
+
+Every method exists in two variants: a base version that resolves to `undefined` on failure, and an `OrFail`
+version that throws a descriptive `Error` instead.

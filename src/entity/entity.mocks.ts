@@ -1,0 +1,19 @@
+import type { EntityState, RawEntityState } from './entity.types';
+
+export const mockRawEntityState: RawEntityState = {
+  entity_id: 'light.living_room',
+  state: 'on',
+  attributes: { friendly_name: 'Living Room Light', brightness: 180 },
+  last_changed: '2026-07-07T10:00:00+00:00',
+  last_updated: '2026-07-07T10:00:00+00:00',
+  context: { id: 'ctx1', parent_id: null, user_id: null },
+};
+
+export const mockEntityState: EntityState = {
+  entityId: 'light.living_room',
+  state: 'on',
+  attributes: { friendly_name: 'Living Room Light', brightness: 180 },
+  lastChanged: '2026-07-07T10:00:00+00:00',
+  lastUpdated: '2026-07-07T10:00:00+00:00',
+  context: { id: 'ctx1', parentId: null, userId: null },
+};

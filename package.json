@@ -1,5 +1,5 @@
 {
-  "name": "@oliverlorenz/<REPO_NAME>",
+  "name": "@oliverlorenz/lib-homeassistant",
   "version": "1.0.0",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -39,16 +39,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/oliverlorenz/<REPO_NAME>.git"
+    "url": "git+https://github.com/oliverlorenz/lib-homeassistant.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "bugs": {
-    "url": "https://github.com/oliverlorenz/<REPO_NAME>/issues"
+    "url": "https://github.com/oliverlorenz/lib-homeassistant/issues"
   },
-  "homepage": "https://github.com/oliverlorenz/<REPO_NAME>#readme",
-  "description": "",
+  "homepage": "https://github.com/oliverlorenz/lib-homeassistant#readme",
+  "description": "TypeScript client for the Home Assistant REST API",
   "engines": {
     "node": ">=22.0.0"
   },
