@@ -1,3 +1,9 @@
+## [1.3.0](https://github.com/oliverlorenz/lib-homeassistant/compare/v1.2.0...v1.3.0) (2026-07-07)
+
+### Features
+
+* add history and logbook domain ([#18](https://github.com/oliverlorenz/lib-homeassistant/issues/18)) ([2f4e3de](https://github.com/oliverlorenz/lib-homeassistant/commit/2f4e3dea2440f1c6903a3abc6156cbb69f315727)), closes [#10](https://github.com/oliverlorenz/lib-homeassistant/issues/10)
+
 ## [1.2.0](https://github.com/oliverlorenz/lib-homeassistant/compare/v1.1.0...v1.2.0) (2026-07-07)
 
 ### Features
