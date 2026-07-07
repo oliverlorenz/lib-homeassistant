@@ -15,7 +15,12 @@ npm install @oliverlorenz/lib-homeassistant
 ## Usage
 
 ```typescript
-import { EntityService, HomeAssistantClient, ServiceCallService } from '@oliverlorenz/lib-homeassistant';
+import {
+  EntityService,
+  HomeAssistantClient,
+  ScriptService,
+  ServiceCallService,
+} from '@oliverlorenz/lib-homeassistant';
 
 const client = HomeAssistantClient.createInstance({
   baseUrl: 'https://homeassistant.local:8123',
@@ -30,6 +35,11 @@ const livingRoomLight = await entities.getStateOrFail('light.living_room');
 // Generic service call — the building block for scripts, automations, and any other action
 const services = ServiceCallService.createInstance(client);
 await services.callServiceOrFail('light', 'turn_on', { entity_id: 'light.living_room' });
+
+// Scripts
+const scripts = ScriptService.createInstance(entities, services);
+const availableScripts = await scripts.listScriptsOrFail();
+await scripts.runScriptOrFail('script.good_morning');
 ```
 
 Every method exists in two variants: a base version that resolves to `undefined` on failure, and an `OrFail`
